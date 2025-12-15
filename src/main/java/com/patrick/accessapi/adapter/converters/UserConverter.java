@@ -1,0 +1,25 @@
+package com.patrick.accessapi.adapter.converters;
+
+import com.patrick.accessapi.adapter.dtos.UserDto;
+import com.patrick.accessapi.core.domain.User;
+import org.springframework.stereotype.Component;
+
+@Component
+public class UserConverter {
+    public User toDomain(UserDto userDto) {
+        return new User(
+                userDto.getId(),
+                userDto.getEmail(),
+                userDto.getPassword(),
+                userDto.getAdmin());
+    }
+
+    public UserDto toDto(User user) {
+        return new UserDto(
+                user.getId(),
+                null,
+                user.getEmail(),
+                user.getPassword(),
+                user.getAdmin());
+    }
+}
