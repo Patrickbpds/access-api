@@ -12,6 +12,10 @@ public class UserService implements UserServicePort {
 
     @Override
     public User createUser(User user) {
+        User userExisting = userRepositoryPort.obtainByEmail(user.getEmail());
+        if (userExisting != null) {
+            throw new RuntimeException("User with email " + user.getEmail() + " already exists.");
+        }
         return userRepositoryPort.create(user);
     }
 }
