@@ -45,4 +45,12 @@ public class User{
     public void setAdmin(Boolean admin) {
         this.admin = admin;
     }
+
+    public Long getPeopleId() {
+        return peopleId;
+    }
+
+    public void setPeopleId(Long peopleId) {
+        this.peopleId = peopleId;
+    }
 }
