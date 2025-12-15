@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Data
 @Entity
-@Table("tb_people")
+@Table( name = "tb_people")
 public class PeopleEntity {
     @Id
     @GeneratedValue
