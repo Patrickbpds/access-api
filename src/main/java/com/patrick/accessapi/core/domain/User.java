@@ -7,6 +7,9 @@ public class User{
     private Boolean admin;
     private Long peopleId;
 
+    public User() {
+    }
+
     public User(Long id, String email, String password, Boolean admin) {
         this.id = id;
         this.email = email;
