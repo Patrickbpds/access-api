@@ -20,7 +20,7 @@ public class UserConverter {
     public UserDto toDto(User user) {
         return new UserDto(
                 user.getId(),
-                null,
+                user.getPeople().getName(),
                 user.getEmail(),
                 user.getPassword(),
                 user.getAdmin());
