@@ -25,6 +25,15 @@ public class UserRepositoryAdapter implements UserRepositoryPort {
         return modelMapper.map(savedEntity, User.class);
     }
 
+    @Override
+    public User obtainByEmail(String email) {
+        UserEntity userByEmail = userRepository.findByEmail(email);
+        if (userByEmail == null) {
+            return null;
+        }
+        return modelMapper.map(userByEmail, User.class);
+    }
+
     private PeopleEntity savePeopleEntity(People people) {
         PeopleEntity peopleEntity = modelMapper.map(people, PeopleEntity.class);
         return peopleRepository.save(peopleEntity);
