@@ -1,14 +1,13 @@
 package com.patrick.accessapi.adapter.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
+@Table(name = "tb_user")
 public class UserEntity {
     @Id
     @GeneratedValue
@@ -16,4 +15,7 @@ public class UserEntity {
     private String email;
     private String password;
     private Boolean admin;
+    @OneToOne
+    @JoinColumn(name = "people_id")
+    private PeopleEntity peopleEntity;
 }
