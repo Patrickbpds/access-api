@@ -5,16 +5,17 @@ public class User{
     private String email;
     private String password;
     private Boolean admin;
-    private Long peopleId;
+    private People people;
 
     public User() {
     }
 
-    public User(Long id, String email, String password, Boolean admin) {
+    public User(Long id, String email, String password, Boolean admin, People people) {
         this.id = id;
         this.email = email;
         this.password = password;
         this.admin = admin;
+        this.people = people;
     }
 
     public Long getId() {
@@ -49,11 +50,11 @@ public class User{
         this.admin = admin;
     }
 
-    public Long getPeopleId() {
-        return peopleId;
+    public People getPeople() {
+        return people;
     }
 
-    public void setPeopleId(Long peopleId) {
-        this.peopleId = peopleId;
+    public void setPeople(People people) {
+        this.people = people;
     }
 }
