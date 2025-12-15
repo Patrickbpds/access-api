@@ -1,6 +1,7 @@
 package com.patrick.accessapi.adapter.converters;
 
 import com.patrick.accessapi.adapter.dtos.UserDto;
+import com.patrick.accessapi.core.domain.People;
 import com.patrick.accessapi.core.domain.User;
 import org.springframework.stereotype.Component;
 
@@ -11,7 +12,9 @@ public class UserConverter {
                 userDto.getId(),
                 userDto.getEmail(),
                 userDto.getPassword(),
-                userDto.getAdmin());
+                userDto.getAdmin(),
+                new People(null, userDto.getName())
+        );
     }
 
     public UserDto toDto(User user) {
