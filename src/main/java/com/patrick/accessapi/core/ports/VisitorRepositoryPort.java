@@ -2,9 +2,11 @@ package com.patrick.accessapi.core.ports;
 
 import com.patrick.accessapi.core.domain.Visitor;
 
+import java.util.Optional;
+
 public interface VisitorRepositoryPort {
 
     public Visitor create(Visitor visitor);
 
-    public Visitor obtainByRG(String rg);
+    public Optional<Visitor> obtainByRG(String rg);
 }
