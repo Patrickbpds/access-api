@@ -15,11 +15,10 @@ public class VisitorService implements VisitorServicePort {
     @Override
     public Visitor createVisitor(Visitor visitor) {
 
-        Visitor existingVisitor = visitorRepositoryPort.obtainByRG(visitor.getRg());
-
-        if (existingVisitor != null) {
-            throw new IllegalArgumentException("Visitor with RG " + visitor.getRg() + " already exists.");
-        }
+        visitorRepositoryPort.obtainByRG(visitor.getRg())
+                .ifPresent(v -> {
+                    throw new IllegalArgumentException("Visitor with RG " + visitor.getRg() + " already exists.");
+                });
         return visitorRepositoryPort.create(visitor);
     }
 }
