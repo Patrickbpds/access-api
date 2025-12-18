@@ -23,5 +23,10 @@ public class VisitorController {
         return visitorConverter.toDto(visitor);
     }
 
+    @GetMapping("/{rg}")
+    public VisitorDto obtainByRg(@PathVariable String rg) {
+        Visitor visitor = visitorServicePort.obtainByRG(rg);
+        return visitorConverter.toDto(visitor);
+    }
 
 }

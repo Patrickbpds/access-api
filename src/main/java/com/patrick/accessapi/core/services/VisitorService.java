@@ -21,4 +21,10 @@ public class VisitorService implements VisitorServicePort {
                 });
         return visitorRepositoryPort.create(visitor);
     }
+
+    @Override
+    public Visitor obtainByRG(String rg) {
+        return visitorRepositoryPort.obtainByRG(rg)
+                .orElseThrow(()-> new IllegalArgumentException("Visitor not found"));
+    }
 }
