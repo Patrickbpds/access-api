@@ -1,6 +1,7 @@
 package com.patrick.accessapi.core.services;
 
 import com.patrick.accessapi.core.domain.Visitor;
+import com.patrick.accessapi.core.exceptions.BusinessException;
 import com.patrick.accessapi.core.ports.VisitorRepositoryPort;
 import com.patrick.accessapi.core.ports.VisitorServicePort;
 
@@ -19,7 +20,7 @@ public class VisitorService implements VisitorServicePort {
 
         visitorRepositoryPort.obtainByRG(visitor.getRg())
                 .ifPresent(v -> {
-                    throw new IllegalArgumentException("Visitor with RG " + visitor.getRg() + " already exists.");
+                    throw new BusinessException("Visitor with RG: " + visitor.getRg() + " already exists.");
                 });
         return visitorRepositoryPort.create(visitor);
     }
@@ -27,7 +28,7 @@ public class VisitorService implements VisitorServicePort {
     @Override
     public Visitor obtainByRG(String rg) {
         return visitorRepositoryPort.obtainByRG(rg)
-                .orElseThrow(()-> new IllegalArgumentException("Visitor not found"));
+                .orElseThrow(()-> new BusinessException("Visitor not found"));
     }
 
     @Override

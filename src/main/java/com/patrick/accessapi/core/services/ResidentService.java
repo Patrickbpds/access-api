@@ -1,6 +1,7 @@
 package com.patrick.accessapi.core.services;
 
 import com.patrick.accessapi.core.domain.Resident;
+import com.patrick.accessapi.core.exceptions.BusinessException;
 import com.patrick.accessapi.core.ports.ResidentRepositoryPort;
 import com.patrick.accessapi.core.ports.ResidentServicePort;
 
@@ -16,7 +17,7 @@ public class ResidentService implements ResidentServicePort {
     public Resident createResident(Resident resident) {
         Resident existingResident = residentRepositoryPort.obtainByCpf(resident.getCpf());
         if (existingResident != null) {
-            throw new IllegalArgumentException("Resident with CPF " + resident.getCpf() + " already exists.");
+            throw new BusinessException("Resident with CPF: " + resident.getCpf() + " already exists.");
         }
         return residentRepositoryPort.create(resident);
     }
