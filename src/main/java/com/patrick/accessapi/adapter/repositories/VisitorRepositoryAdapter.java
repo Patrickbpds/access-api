@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
+import java.util.Collection;
 import java.util.Optional;
 
 @Component
@@ -30,5 +31,12 @@ public class VisitorRepositoryAdapter implements VisitorRepositoryPort {
     public Optional<Visitor> obtainByRG(String rg) {
         return visitorRepository.findByRg(rg)
                 .map(visitorEntity -> modelMapper.map(visitorEntity, Visitor.class));
+    }
+
+    @Override
+    public Collection<Visitor> listAll() {
+        return visitorRepository.findAll().stream()
+                .map(visitorEntity -> modelMapper.map(visitorEntity, Visitor.class))
+                .toList();
     }
 }

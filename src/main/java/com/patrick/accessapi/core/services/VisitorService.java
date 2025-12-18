@@ -4,6 +4,8 @@ import com.patrick.accessapi.core.domain.Visitor;
 import com.patrick.accessapi.core.ports.VisitorRepositoryPort;
 import com.patrick.accessapi.core.ports.VisitorServicePort;
 
+import java.util.Collection;
+
 public class VisitorService implements VisitorServicePort {
 
     private final VisitorRepositoryPort visitorRepositoryPort;
@@ -26,5 +28,10 @@ public class VisitorService implements VisitorServicePort {
     public Visitor obtainByRG(String rg) {
         return visitorRepositoryPort.obtainByRG(rg)
                 .orElseThrow(()-> new IllegalArgumentException("Visitor not found"));
+    }
+
+    @Override
+    public Collection<Visitor> listAll() {
+        return visitorRepositoryPort.listAll();
     }
 }

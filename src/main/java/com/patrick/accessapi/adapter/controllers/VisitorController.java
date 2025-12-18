@@ -8,6 +8,9 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @AllArgsConstructor
 @RequestMapping("/visitors")
 @RestController
@@ -21,6 +24,13 @@ public class VisitorController {
     public VisitorDto createVisitor(@RequestBody VisitorDto visitorDto) {
         Visitor visitor = visitorServicePort.createVisitor(visitorConverter.toDomain(visitorDto));
         return visitorConverter.toDto(visitor);
+    }
+
+    @GetMapping
+    public List<VisitorDto> listAll() {
+        return visitorServicePort.listAll().stream()
+                .map(visitorConverter::toDto)
+                .collect(Collectors.toList());
     }
 
     @GetMapping("/{rg}")
