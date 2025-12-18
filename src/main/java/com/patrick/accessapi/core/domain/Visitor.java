@@ -3,15 +3,15 @@ package com.patrick.accessapi.core.domain;
 public class Visitor {
     private Long id;
     private String rg;
-    private Long peopleId;
+    private People people;
 
     public Visitor() {
     }
 
-    public Visitor(Long id, String rg, Long peopleId) {
+    public Visitor(Long id, String rg, People people) {
         this.id = id;
         this.rg = rg;
-        this.peopleId = peopleId;
+        this.people = people;
     }
 
     public Long getId() {
@@ -30,11 +30,11 @@ public class Visitor {
         this.rg = rg;
     }
 
-    public Long getPeopleId() {
-        return peopleId;
+    public People getPeople() {
+        return people;
     }
 
-    public void setPeopleId(Long peopleId) {
-        this.peopleId = peopleId;
+    public void setPeople(People people) {
+        this.people = people;
     }
 }
