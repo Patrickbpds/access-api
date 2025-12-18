@@ -5,6 +5,8 @@ import com.patrick.accessapi.core.exceptions.BusinessException;
 import com.patrick.accessapi.core.ports.ResidentRepositoryPort;
 import com.patrick.accessapi.core.ports.ResidentServicePort;
 
+import java.util.Collection;
+
 public class ResidentService implements ResidentServicePort {
 
     private final ResidentRepositoryPort residentRepositoryPort;
@@ -20,5 +22,10 @@ public class ResidentService implements ResidentServicePort {
             throw new BusinessException("Resident with CPF: " + resident.getCpf() + " already exists.");
         }
         return residentRepositoryPort.create(resident);
+    }
+
+    @Override
+    public Collection<Resident> findAll() {
+            return residentRepositoryPort.findAll();
     }
 }

@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
+import java.util.Collection;
+
 @Component
 @RequiredArgsConstructor
 public class ResidentRepositoryAdapter implements ResidentRepositoryPort {
@@ -32,5 +34,12 @@ public class ResidentRepositoryAdapter implements ResidentRepositoryPort {
             return null;
         }
         return modelMapper.map(residentByCpf, Resident.class);
+    }
+
+    @Override
+    public Collection<Resident> findAll() {
+        return residentRepository.findAll().stream()
+                .map(residentEntity -> modelMapper.map(residentEntity, Resident.class))
+                .toList();
     }
 }

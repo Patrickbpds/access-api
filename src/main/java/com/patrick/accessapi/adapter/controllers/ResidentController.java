@@ -8,6 +8,9 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+import java.util.stream.Collectors;
+
 @AllArgsConstructor
 @RequestMapping("/residents")
 @RestController
@@ -22,6 +25,13 @@ public class ResidentController {
         Resident newResident = residentServicePort.createResident(
                 residentConverter.toDomain(residentDto));
         return residentConverter.toDto(newResident);
+    }
+
+    @GetMapping
+    public Collection<ResidentDto> findAll(){
+        return residentServicePort.findAll().stream()
+                .map(residentConverter::toDto)
+                .collect(Collectors.toList());
     }
 
 
