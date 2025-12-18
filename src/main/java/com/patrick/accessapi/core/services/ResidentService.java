@@ -14,8 +14,10 @@ public class ResidentService implements ResidentServicePort {
 
     @Override
     public Resident createResident(Resident resident) {
-
-
+        Resident existingResident = residentRepositoryPort.obtainByCpf(resident.getCpf());
+        if (existingResident != null) {
+            throw new IllegalArgumentException("Resident with CPF " + resident.getCpf() + " already exists.");
+        }
         return residentRepositoryPort.create(resident);
     }
 }
